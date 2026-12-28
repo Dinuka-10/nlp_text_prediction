@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextWord AI | NLP Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>NextWord<span>AI</span></h2>
+                <small>NLP LAB STUDIO</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a class="nav-item active" href="#predictor">
+            <span>✦</span> Next Word Predictor
+        </a>
+        <a class="nav-item" href="#generator">
+            <span>⌁</span> Text Generator
+        </a>
+        <a class="nav-item" href="#models">
+            <span>◈</span> AI Models
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-card">
+                <div class="online-dot"></div>
+                <div>
+                    <strong>AI Engine</strong>
+                    <small id="sidebar-status">Connecting...</small>
+                </div>
+            </div>
+            <p class="sidebar-footer">Built with PyTorch & FastAPI</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span>NLP Studio</span></div>
+                <h1>Next Word Prediction Studio</h1>
+                <p class="top-subtitle">Explore language models and generate intelligent text.</p>
+            </div>
+
+            <div class="top-right">
+                <div class="status-pill">
+                    <span class="online-dot"></span>
+                    <span id="connection-status">Checking API</span>
+                </div>
+                <div class="avatar">AI</div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-tag">✦ INTELLIGENT LANGUAGE PROCESSING</div>
+                <h2>Words become ideas.<br><span>Let AI complete them.</span></h2>
+                <p>Experiment with RNN, LSTM, GRU, Attention and Transformer models in one interactive workspace.</p>
+                <a href="#predictor" class="hero-button">Start Predicting <span>→</span></a>
+            </div>
+            <div class="hero-art">
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="floating-card card-one">RNN <span>01</span></div>
+                <div class="floating-card card-two">LSTM <span>02</span></div>
+                <div class="floating-card card-three">TRANSFORMER <span>05</span></div>
+                <div class="hero-symbol">✧</div>
+            </div>
+        </section>
+
+        <!-- Model overview -->
+        <section class="stats-grid" id="models">
+            <div class="stat-card">
+                <div class="stat-icon purple">◉</div>
+                <div><span>Available Models</span><h3>05</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">⌁</div>
+                <div><span>Model Architecture</span><h3>Neural NLP</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pink">✧</div>
+                <div><span>Framework</span><h3>PyTorch</h3></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div><span>Backend</span><h3 id="backend-stat">Checking</h3></div>
+            </div>
+        </section>
+
+        <!-- Predictor -->
+        <section class="workspace-grid" id="predictor">
+
+            <div class="panel predictor-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="section-eyebrow">01 / PREDICTION ENGINE</div>
+                        <h2>Next Word Predictor</h2>
+                        <p>Enter a sentence and let your selected model predict what comes next.</p>
+                    </div>
+                    <div class="heading-icon">✦</div>
+                </div>
+
+                <label for="input-text">YOUR INPUT TEXT</label>
+                <textarea id="input-text" rows="5" placeholder="Example: the king was sitting on the..."></textarea>
+
+                <div class="input-footer">
+                    <span id="char-count">0 characters</span>
+                    <button class="text-button" id="clear-input">Clear text ↺</button>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="model-select">SELECT AI MODEL</label>
+                        <select id="model-select">
+                            <option value="rnn">RNN</option>
+                            <option value="lstm">LSTM</option>
+                            <option value="gru">GRU</option>
+                            <option value="attention">Attention + GRU</option>
+                            <option value="transformer" selected>Transformer</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="top-k">TOP PREDICTIONS</label>
+                        <select id="top-k">
+                            <option value="3">Top 3</option>
+                            <option value="5" selected>Top 5</option>
+                            <option value="10">Top 10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="primary-button" id="predict-btn">
+                    <span>✦</span> Predict Next Words
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <div class="error-message" id="prediction-error"></div>
+            </div>
+
+            <!-- Results -->
+            <div class="panel results-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="section-eyebrow">02 / AI OUTPUT</div>
+                        <h2>Prediction Results</h2>
+                        <p>See the most likely next words from your model.</p>
+                    </div>
+                    <div class="result-badge">LIVE OUTPUT</div>
+                </div>
+
+                <div id="prediction-placeholder" class="empty-state">
+                    <div class="empty-icon">✧</div>
+                    <h3>Waiting for your input</h3>
+                    <p>Your AI predictions will appear here.</p>
+                </div>
+
+                <div id="prediction-results" class="prediction-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Text Generator -->
+        <section class="panel generator-panel" id="generator">
+            <div class="panel-heading">
+                <div>
+                    <div class="section-eyebrow">03 / TEXT GENERATION</div>
+                    <h2>AI Text Generator</h2>
+                    <p>Give your model a starting sentence and let it generate more text.</p>
+                </div>
+                <div class="heading-icon">⌁</div>
+            </div>
+
+            <div class="generator-grid">
+                <div class="generator-controls">
+                    <label for="generation-prompt">STARTING PROMPT</label>
+                    <textarea id="generation-prompt" rows="4" placeholder="Once upon a time..."></textarea>
+
+                    <label for="generation-model">MODEL</label>
+                    <select id="generation-model">
+                        <option value="rnn">RNN</option>
+                        <option value="lstm">LSTM</option>
+                        <option value="gru">GRU</option>
+                        <option value="attention">Attention + GRU</option>
+                        <option value="transformer" selected>Transformer</option>
+                    </select>
+
+                    <label for="word-count">NUMBER OF NEW WORDS</label>
+                    <div class="range-row">
+                        <input type="range" id="word-count" min="5" max="100" value="30">
+                        <strong id="word-count-value">30</strong>
+                    </div>
+
+                    <button class="primary-button" id="generate-btn">
+                        ✨ Generate Text <span class="button-arrow">→</span>
+                    </button>
+                    <div class="error-message" id="generation-error"></div>
+                </div>
+
+                <div class="generated-output">
+                    <div class="output-header">
+                        <span>GENERATED TEXT</span>
+                        <button class="text-button" id="copy-output">Copy text ⧉</button>
+                    </div>
+                    <div id="generated-text" class="generated-text">
+                        <span class="output-placeholder">Your generated text will appear here...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture cards -->
+        <section class="architecture-section">
+            <div class="section-title">
+                <div>
+                    <div class="section-eyebrow">04 / MODEL COLLECTION</div>
+                    <h2>Explore the architectures</h2>
+                    <p>Five neural network approaches, one NLP workspace.</p>
+                </div>
+            </div>
+
+            <div class="architecture-grid">
+                <div class="architecture-card arch-purple">
+                    <span class="arch-number">01</span>
+                    <div class="arch-symbol">↝</div>
+                    <h3>Vanilla RNN</h3>
+                    <p>Sequential processing with recurrent connections.</p>
+                    <span class="arch-tag">RECURRENT</span>
+                </div>
+                <div class="architecture-card arch-blue">
+                    <span class="arch-number">02</span>
+                    <div class="arch-symbol">∞</div>
+                    <h3>LSTM</h3>
+                    <p>Memory gates help capture long-term dependencies.</p>
+                    <span class="arch-tag">MEMORY NETWORK</span>
+                </div>
+                <div class="architecture-card arch-pink">
+                    <span class="arch-number">03</span>
+                    <div class="arch-symbol">⌁</div>
+                    <h3>GRU</h3>
+                    <p>A compact recurrent architecture with gating.</p>
+                    <span class="arch-tag">RECURRENT</span>
+                </div>
+                <div class="architecture-card arch-orange">
+                    <span class="arch-number">04</span>
+                    <div class="arch-symbol">✧</div>
+                    <h3>Attention + GRU</h3>
+                    <p>Focuses on important parts of the input sequence.</p>
+                    <span class="arch-tag">ATTENTION</span>
+                </div>
+                <div class="architecture-card arch-green">
+                    <span class="arch-number">05</span>
+                    <div class="arch-symbol">◈</div>
+                    <h3>Transformer</h3>
+                    <p>Uses causal self-attention to model context.</p>
+                    <span class="arch-tag">SELF-ATTENTION</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-brand">NextWord<span>AI</span></div>
+            <p>Designed for exploring NLP, Deep Learning & Transformers.</p>
+            <span>POWERED BY PYTORCH + FASTAPI</span>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
