@@ -167,10 +167,6 @@ def generate_text(request: GenerationRequest):
         "latency_ms": latency,
     }
 
-
-# FRONTEND
-# Only these three files are served, so model weights and source stay private.
-
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BACKEND_DIR.parent
 FRONTEND_DIR = next(
