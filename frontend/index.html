@@ -1,13 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NextWord AI | NLP Studio</title>
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
                     <span class="online-dot"></span>
                     <span id="connection-status">Checking API</span>
                 </div>
-                <div class="avatar">AI</div>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
             </div>
         </header>
 
@@ -152,6 +152,9 @@
                     <span class="button-arrow">→</span>
                 </button>
 
+                <button class="secondary-button" id="compare-btn" type="button">⚖ Compare All Models</button>
+                <p class="hint">Ctrl + Enter to predict. Click a result to add the word.</p>
+
                 <div class="error-message" id="prediction-error"></div>
             </div>
 
@@ -163,7 +166,7 @@
                         <h2>Prediction Results</h2>
                         <p>See the most likely next words from your model.</p>
                     </div>
-                    <div class="result-badge">LIVE OUTPUT</div>
+                    <div class="result-badge" id="result-badge">LIVE OUTPUT</div>
                 </div>
 
                 <div id="prediction-placeholder" class="empty-state">
@@ -175,6 +178,13 @@
                 <div id="prediction-results" class="prediction-list"></div>
             </div>
 
+        </section>
+
+        <!-- Comparison -->
+        <section class="panel compare-panel" id="compare" hidden>
+            <div class="section-eyebrow">MODEL COMPARISON</div>
+            <div class="section-title"><h2>Side by side</h2><p id="compare-summary"></p></div>
+            <div class="compare-grid" id="compare-grid"></div>
         </section>
 
         <!-- Text Generator -->
@@ -217,7 +227,10 @@
                 <div class="generated-output">
                     <div class="output-header">
                         <span>GENERATED TEXT</span>
-                        <button class="text-button" id="copy-output">Copy text ⧉</button>
+                        <div>
+                            <button class="text-button" id="copy-output">Copy ⧉</button>
+                            <button class="text-button" id="download-output">Save .txt ↓</button>
+                        </div>
                     </div>
                     <div id="generated-text" class="generated-text">
                         <span class="output-placeholder">Your generated text will appear here...</span>
